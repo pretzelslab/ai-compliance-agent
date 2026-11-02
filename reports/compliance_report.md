@@ -1,41 +1,26 @@
 # COMPLIANCE REPORT: COMPAS v1.0 RECIDIVISM MODEL
 
-## 1. REGULATORY THRESHOLDS BREACHED
+**REGULATORY THRESHOLDS BREACHED**
 
-**African-American cohort (n=3,175)** exhibits critical violations:
-- **Disparate Impact Ratio: 1.74x** (threshold: ≤1.25x) — **39% over limit**
-- **False Positive Rate: 42.3%** vs. baseline 22.0% — **27.3 percentage points over 15pp threshold**
-- **EU AI Act § 6(1)** violation: High-risk system lacks sufficient accuracy parity
-- **NIST AI RMF** non-compliance: FPR disparity exceeds acceptable tolerance
+The model violates multiple critical standards:
 
-**Caucasian cohort (n=2,103)**: FNR of 49.6% exceeds 15pp threshold (baseline ~34pp) — secondary violation.
+- **Disparate Impact Ratio (DIR)**: African-American cohort at 1.74x vs. 1.25x threshold—**39% overage**
+- **False Positive Rate (FPR)**: African-American FPR of 42.3% vs. 15.0pp threshold gap—**27.3 percentage points over limit**
+- **False Negative Rate (FNR)**: All groups exceed 15.0pp threshold; Hispanic/Other populations at 58.2%/66.1%—**43.2pp and 51.1pp overages respectively**
+- **4/5ths Rule**: African-American approval disparity (DIR 1.74x) fails equivalency requirement
 
-**Hispanic & Other groups** show progressive FNR degradation (58.2%-66.1%), indicating systematic accuracy erosion across minority populations.
+**AFFECTED GROUPS AND HARM**
 
-## 2. AFFECTED GROUPS & REAL-WORLD HARM
+- **Primary harm**: 3,175 African-American defendants face 1.74x higher false positive rates (42.3%), resulting in systematic over-flagging for high-risk classification. This inflates incarceration/monitoring recommendations without predictive justification.
+- **Secondary harm**: 2,612 defendants across Caucasian, Hispanic, and Other groups experience elevated false negatives (49.6%-66.1%), creating public safety gaps where moderate-risk individuals are underclassified.
+- **Real-world consequence**: Biased risk scoring feeds sentencing, parole, and bail decisions, perpetuating systemic incarceration disparities.
 
-- **3,175 African-Americans** systematically over-flagged for recidivism (42.3% false positive rate), increasing incarceration recommendations, bail denials, and sentencing severity
-- **2,103 Caucasians** under-flagged (49.6% false negative rate), receiving leniency
-- **Combined 509 Hispanic + 343 Other** populations face compounded errors and reduced individualized assessment
-- **Real-world impact**: Perpetuates systemic bias in criminal justice; affects parole decisions, sentencing, housing, employment eligibility
+**REMEDIATION OPTIONS**
 
-## 3. REMEDIATION OPTIONS & TIMELINES
+1. **Immediate Suspension (0-30 days)**: Halt deployment; conduct bias audit and rebalancing. Implement demographic parity constraints. Timeline: 30-60 days to revalidation.
 
-**Option A: Immediate Suspension (0-30 days)**
-- Halt predictive deployment; revert to human review only
-- Conduct bias audit; timeline: 60 days
-- Cost: Operational; eliminates harm immediately
+2. **Constrained Redeployment (30-90 days)**: Retain model with mandatory human review for African-American and Hispanic flagged cases; implement override protocols. Parallel development of fairness-aware alternative. Timeline: 90-180 days to replacement.
 
-**Option B: Calibration & Retraining (30-120 days)**
-- Retrain with balanced datasets; implement fairness constraints (DIR <1.15x)
-- Implement demographic parity post-processing
-- Conduct external validation; timeline: 120 days
-- Risk: Residual bias may persist
+3. **Full Replacement (60-180 days)**: Commission independent model development using intersectional fairness metrics (equalized odds, calibrated fairness). Implement threshold auditing across all demographic strata before deployment. Timeline: 180-270 days.
 
-**Option C: Phased Human-in-Loop Implementation (30-180 days)**
-- Deploy with mandatory judicial override for high-risk African-American flagged cases
-- Implement transparency requirements (decision explanations)
-- Parallel audit of model decisions vs. outcomes; timeline: 180 days
-- Cost: Administrative overhead; maintains functionality with guardrails
-
-**Recommendation**: Option A (suspension) + Option B (retraining). Immediate harm cessation followed by systematic rebuilding ensures compliance with EU AI Act and NIST standards.
+**Recommendation**: Option 1 → Option 3. Current harm severity warrants suspension pending redesign.
