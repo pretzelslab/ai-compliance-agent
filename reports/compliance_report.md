@@ -1,26 +1,43 @@
 # COMPLIANCE REPORT: COMPAS v1.0 RECIDIVISM MODEL
 
-**REGULATORY THRESHOLDS BREACHED**
+## REGULATORY BREACHES
 
-The model violates multiple critical standards:
+**Critical Violations Identified:**
 
-- **Disparate Impact Ratio (DIR)**: African-American cohort at 1.74x vs. 1.25x threshold—**39% overage**
-- **False Positive Rate (FPR)**: African-American FPR of 42.3% vs. 15.0pp threshold gap—**27.3 percentage points over limit**
-- **False Negative Rate (FNR)**: All groups exceed 15.0pp threshold; Hispanic/Other populations at 58.2%/66.1%—**43.2pp and 51.1pp overages respectively**
-- **4/5ths Rule**: African-American approval disparity (DIR 1.74x) fails equivalency requirement
+- **Disparate Impact Ratio (DIR)**: African-American cohort at 1.74x baseline, exceeding 1.25x threshold by **39.2%**
+- **False Positive Rate (FPR)**: African-American FPR of 42.3% vs. Caucasian 22.0%, creating **20.3 percentage-point gap** (threshold: ≤15.0pp)
+- **False Negative Rate (FNR)**: Caucasian FNR of 49.6% exceeds 15.0pp differential across all racial groups
+- **EU AI Act Compliance**: Model fails high-risk AI requirements for criminal justice applications
 
-**AFFECTED GROUPS AND HARM**
+## AFFECTED GROUPS & REAL-WORLD HARM
 
-- **Primary harm**: 3,175 African-American defendants face 1.74x higher false positive rates (42.3%), resulting in systematic over-flagging for high-risk classification. This inflates incarceration/monitoring recommendations without predictive justification.
-- **Secondary harm**: 2,612 defendants across Caucasian, Hispanic, and Other groups experience elevated false negatives (49.6%-66.1%), creating public safety gaps where moderate-risk individuals are underclassified.
-- **Real-world consequence**: Biased risk scoring feeds sentencing, parole, and bail decisions, perpetuating systemic incarceration disparities.
+**African-American defendants (n=3,175)**: 1.74x higher likelihood of false positive risk assessment. Practical impact: ~673 individuals incorrectly flagged as high-risk, potentially facing:
+- Enhanced sentencing recommendations
+- Bail denial or elevated bond amounts
+- Parole denial
+- Permanent criminal record collateral consequences
 
-**REMEDIATION OPTIONS**
+**Caucasian defendants (n=2,103)**: 49.6% false negative rate means ~1,043 genuinely high-risk individuals underestimated, creating public safety gaps.
 
-1. **Immediate Suspension (0-30 days)**: Halt deployment; conduct bias audit and rebalancing. Implement demographic parity constraints. Timeline: 30-60 days to revalidation.
+**Hispanic and Other groups (n=852)**: Compounded false negatives (58.2%-66.1%) mask actual recidivism risk.
 
-2. **Constrained Redeployment (30-90 days)**: Retain model with mandatory human review for African-American and Hispanic flagged cases; implement override protocols. Parallel development of fairness-aware alternative. Timeline: 90-180 days to replacement.
+## REMEDIATION OPTIONS
 
-3. **Full Replacement (60-180 days)**: Commission independent model development using intersectional fairness metrics (equalized odds, calibrated fairness). Implement threshold auditing across all demographic strata before deployment. Timeline: 180-270 days.
+**Option 1: Immediate Suspension (0-30 days)**
+- Halt deployment pending algorithmic redesign
+- Implement human-in-the-loop review for all risk scores
+- Cost: Operational delays; prevents further discriminatory decisions
 
-**Recommendation**: Option 1 → Option 3. Current harm severity warrants suspension pending redesign.
+**Option 2: Bias Mitigation & Retraining (60-120 days)**
+- Retrain with balanced sampling across racial groups (n≥500 per cohort)
+- Implement fairness constraints: DIR ≤1.1x, FPR/FNR gaps ≤8pp
+- Third-party validation audit
+- Cost: $150K-$300K; acceptable if successfully achieves thresholds
+
+**Option 3: Parallel Model Deployment (90-180 days)**
+- Develop alternative fairness-calibrated model (algorithmic parity vs. predictive accuracy)
+- Run 90-day shadow comparison; deploy if superior equity metrics achieved
+- Gradual transition with continuous monitoring
+- Cost: $300K+; maintains some operational continuity while ensuring compliance
+
+**Recommendation**: Pursue Option 1 immediately, then Option 2 in parallel. Model deployment should not resume without DIR <1.25x and racial FPR/FNR gaps <10pp.
