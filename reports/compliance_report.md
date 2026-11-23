@@ -1,40 +1,43 @@
 # COMPLIANCE REPORT: COMPAS v1.0 RECIDIVISM MODEL
 
-## 1. REGULATORY THRESHOLDS BREACHED
+## REGULATORY BREACHES
 
 **Critical Violations:**
-- **Disparate Impact Ratio (DIR):** African-American DIR = 1.74x exceeds 1.25x governance threshold by **39.2%**
-- **False Positive Rate Gap:** African-American FPR = 42.3% vs. Caucasian 22.0% = **20.3 percentage point gap**, exceeding 15.0pp threshold by **35.3%**
-- **False Negative Rate Gaps:** Caucasian FNR = 49.6%, Hispanic = 58.2%, Other = 66.1%, all exceeding 15.0pp threshold by 34.6pp-51.1pp respectively
+- **Disparate Impact Ratio (DIR)**: African-American group at 1.74x exceeds 1.25x threshold by **39.2%**
+- **False Positive Rate (FPR)**: African-American group at 42.3% exceeds 15.0pp threshold by **27.3 percentage points**
+- **EU AI Act violations**: High-risk classification system fails proportionality requirements for protected group
 
-**EU AI Act & NIST Standards:** African-American cohort fails both high-risk classification requirements.
+**Secondary Violations:**
+- False Negative Rates across all groups exceed 15.0pp threshold (Caucasian: +34.6pp; Hispanic: +43.2pp; Other: +51.1pp)
 
-## 2. AFFECTED GROUPS & REAL-WORLD HARM
+## AFFECTED GROUPS & HARM
 
-**Primary Impact (n=3,175 African-Americans):**
-- 1.74x higher false positive rate means ~2,086 individuals incorrectly flagged as recidivism risks
-- 42.3% false positive rate vs. 22.0% for Caucasians = **884 excess wrongful risk assessments**
-- Consequences: elevated bail amounts, sentencing recommendations, parole denial, perpetuated incarceration
+**Primary Impact (African-American, n=3,175):**
+- 1.74x higher recidivism flagging creates systemic bail denial and sentencing enhancement
+- 42.3% FPR means ~1,342 individuals falsely labeled high-risk, increasing incarceration likelihood
+- Compounding disadvantage: harsher monitoring, reduced parole eligibility
 
-**Secondary Impact (n=2,955 non-African-American):**
-- High false negatives (49.6-66.1%) result in missed interventions for genuinely at-risk individuals
-- Underestimated risk assessments may compromise public safety monitoring
+**Secondary Impact (All minorities, n=3,027):**
+- Elevated FNRs (28.5%-66.1%) create disparate protection gaps
+- Hispanic/Other groups: 50-66% of actual recidivists unreported, undermining victim safety equity
 
-## 3. REMEDIATION OPTIONS
+## REMEDIATION OPTIONS
 
-**Option A: Immediate Suspension (Timeline: 0-30 days)**
-- Halt COMPAS deployment in sentencing/bail decisions
-- Cost: operational disruption; benefit: eliminates discriminatory harm
-- 30-day transition to manual review processes
+**Option 1: Immediate Suspension (0-30 days)**
+- Halt deployment pending bias audit
+- Redeploy human risk assessment protocols
+- Timeline: 2-week validation, 2-week stakeholder notification
 
-**Option B: Fairness Recalibration (Timeline: 60-120 days)**
-- Retrain model with fairness constraints (DIR ≤1.25x, FPR gap ≤15pp)
-- Requires 500+ additional African-American cases for robust calibration
-- Parallel validation; phased redeployment with monitoring
+**Option 2: Algorithmic Retraining (60-90 days)**
+- Retrain with stratified sampling (DIR target: ≤1.15x)
+- Implement fairness constraints (FPR cap: ≤20pp differential)
+- Validation on holdout test set
+- Cost: $50-80K; Risk: Insufficient historical data quality
 
-**Option C: Risk-Stratified Implementation (Timeline: 45-90 days)**
-- Restrict model to low-risk preliminary screening only
-- Require human review for medium/high-risk determinations
-- Independent audits every 30 days; mandatory fairness dashboards
+**Option 3: Hybrid Human-AI System (45-120 days)**
+- Deploy as advisory only (removes deterministic weight)
+- Require human review for all high-risk classifications
+- Real-time monitoring dashboard tracking DIR, FPR by demographic
+- Path to re-certification with governance oversight
 
-**Recommended:** Option B + C combined—remediate model while implementing human oversight safeguards pending completion.
+**Recommendation:** Option 3 provides operational continuity while eliminating autonomous harm. Options 1 and 2 require parallel risk assessment infrastructure.
