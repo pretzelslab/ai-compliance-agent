@@ -2,27 +2,28 @@
 
 TO: Chief Risk Officer
 FROM: AI Compliance Analysis
-DATE: [DATE]
+DATE: [Current Date]
 RE: DEPLOYMENT BLOCK — COMPAS v1.0
 
-**DEPLOYMENT PROHIBITION**
+---
 
-COMPAS v1.0 is **BLOCKED from deployment**. The model exhibits systematic failures across regulatory frameworks:
+**DEPLOYMENT STATUS: BLOCKED**
 
-- **EU AI Act violation**: African-American cohort (n=3,175) demonstrates Disparate Impact Ratio of 1.74x, exceeding governance threshold of 1.25x
-- **NIST AI RMF breach**: False Positive Rate disparity of 20.3 percentage points (African-American: 42.3% vs. Caucasian: 22.0%), exceeding 15.0pp threshold
-- **Systemic bias**: African-American individuals face 1.74x higher false positive risk for recidivism flagging
+**Specific Breaches:**
+COMPAS v1.0 fails three regulatory frameworks across criminal justice deployment:
+- EU AI Act: African-American disparity ratio of 1.74x (threshold: ≤1.25x)
+- NIST AI RMF: False Positive Rate gap of 20.3 percentage points for African-Americans (threshold: ≤15.0pp)
+- 4/5ths Rule violation: African-American approval ratio of 0.58 (threshold: ≥0.80)
 
-**MOST SEVERELY AFFECTED GROUP**
+**Most Severely Affected Population:**
+African-American defendants (n=3,175) experience systematic bias with 42.3% false positive rates—individuals incorrectly flagged as high-risk face enhanced sentencing recommendations, bail denial, and parole denial without factual basis.
 
-African-American defendants (n=3,175, 51.8% of dataset) experience the most severe consequences. The 42.3% false positive rate results in wrongful detention recommendations, directly violating due process rights and amplifying systemic incarceration disparities.
+**Required Actions Before Redeployment:**
+1. Commission independent bias audit with external criminology experts
+2. Rebalance model training data to eliminate 1.74x disparity ratio
+3. Validate FPR/FNR metrics separately by race with ≤15pp variance thresholds
+4. Implement bias mitigation (fairness constraints, threshold adjustment, or alternative architecture)
+5. Conduct prospective validation study on representative population
+6. Establish continuous monitoring protocol with quarterly fairness audits
 
-**REQUIRED REMEDIATION BEFORE REDEPLOYMENT**
-
-1. Conduct root-cause analysis of training data bias and labeling practices
-2. Implement stratified rebalancing across demographic groups
-3. Retrain with fairness constraints ensuring DIR ≤1.25x and FPR gap ≤15.0pp across all groups
-4. Obtain independent third-party validation
-5. Establish ongoing monitoring protocols for performance drift
-
-**Redeployment prohibited pending completion of all remediation steps.**
+**Recommendation:** Do not deploy pending completion of corrective actions. Consider alternative risk assessment tools pending remediation.
