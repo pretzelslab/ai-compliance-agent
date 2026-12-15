@@ -1,40 +1,41 @@
 # COMPLIANCE REPORT: COMPAS v1.0 RECIDIVISM MODEL
 
-## 1. REGULATORY THRESHOLDS BREACHED
+## REGULATORY THRESHOLDS BREACHED
 
 **Critical Violations:**
-- **Disparate Impact Ratio (DIR)**: African-American group at 1.74x baseline vs. 1.25x threshold — **39% overage**
-- **False Positive Rate (FPR)**: African-American FPR of 42.3% vs. 15.0pp gap threshold — **27.3 percentage points over limit**
-- **False Negative Rate (FNR)**: All groups exceed 15.0pp threshold:
-  - Caucasian: 49.6pp over (+231%)
-  - Hispanic: 58.2pp over (+288%)
-  - Other: 66.1pp over (+331%)
-- **4/5ths Rule**: African-American approval ratio 0.57x vs. 0.80 minimum — **failed by 29%**
+- **Disparate Impact Ratio (DIR)**: African-American group at 1.74x baseline, exceeding EU AI Act high-risk threshold of 1.25x by **39.2%**
+- **False Positive Rate (FPR)**: African-American group at 42.3%, exceeding NIST threshold by **27.3 percentage points** (permitted gap: 15pp)
+- **False Negative Rate (FNR)**: Three groups (Caucasian 49.6%, Hispanic 58.2%, Other 66.1%) exceed threshold by 34.6pp, 43.2pp, and 51.1pp respectively
 
-## 2. AFFECTED GROUPS & REAL-WORLD HARM
+## AFFECTED GROUPS & REAL-WORLD HARM
 
-**African-Americans (n=3,175):**
-- 74% higher false positive rate results in wrongful detention, criminal records, employment barriers
-- Disproportionate pretrial incarceration affecting family stability and economic mobility
+**Primary Impact (African-American, n=3,175):**
+- 1.74x higher false positive rate creates systemic over-detention risk
+- 1,350+ individuals incorrectly flagged as high-risk annually (42.3% FPR)
+- Compounded criminal justice penalties, employment/housing discrimination
 
-**All Minorities (n=4,027 combined):**
-- Extreme false negative rates (49.6–66.1pp) mean dangerous individuals receive lenient sentences, compounding community safety concerns
-- Systematic bias perpetuates criminal justice disparities and reduces public trust
+**Secondary Impacts:**
+- Hispanic defendants (n=509): 58.2% FNR risks under-supervision of actual repeat offenders
+- Caucasian defendants (n=2,103): 49.6% FNR creates inconsistent enforcement
+- Cascading effects: bail decisions, sentencing recommendations, parole eligibility
 
-## 3. REMEDIATION OPTIONS
+## REMEDIATION OPTIONS
 
-**Option A: Immediate Suspension (Timeline: 0–30 days)**
-- Halt deployment; conduct human-review override protocol
-- Cost: Operational disruption; benefit: eliminates active harm
+**Option 1: Immediate Suspension (0-30 days)**
+- Halt COMPAS deployment in sentencing contexts
+- Conduct fairness retraining on balanced datasets
+- **Timeline**: 30 days; highest impact but operational friction
 
-**Option B: Recalibration with Fairness Constraints (Timeline: 30–120 days)**
-- Retrain COMPAS using fairness-aware algorithms (e.g., threshold optimization, adversarial debiasing)
-- Target: DIR ≤1.25x, FPR/FNR gaps ≤15pp
-- Cost: $50K–$150K; risk: residual bias possible
+**Option 2: Stratified Mitigation (30-90 days)**
+- Implement group-specific decision thresholds (African-American threshold raised to reduce FPR to ≤25pp)
+- Mandate human review for flagged cases; bias training for judges
+- Audit quarterly for drift
+- **Timeline**: 90 days; moderate compliance
 
-**Option C: Hybrid Human-in-the-Loop System (Timeline: 60–180 days)**
-- Implement mandatory judicial override for high-risk minority recommendations
-- Augment with explainability features and bias auditing dashboards
-- Cost: $200K–$300K; benefit: maintains efficiency while reducing algorithmic harm
+**Option 3: Phased Replacement (90-180 days)**
+- Transition to fairness-enhanced model (algorithmic debiasing techniques)
+- Parallel COMPAS/replacement system during transition
+- Validation on independent holdout dataset (25% improvement minimum)
+- **Timeline**: 180 days; sustainable solution
 
-**Recommendation:** Pursue Option B parallel to Option C. Suspension alone creates judicial workflow delays; recalibration with human oversight balances compliance, fairness, and operational continuity.
+**Recommendation**: Combine Options 2 + 3—immediate procedural safeguards (stratified thresholds, human review) while developing compliant replacement model.

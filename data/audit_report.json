@@ -1,6 +1,6 @@
 {
   "report_metadata": {
-    "generated_at": "2026-12-07T22:22:38.068449+00:00",
+    "generated_at": "2026-12-15T05:58:42.324880+00:00",
     "dataset": "COMPAS Recidivism (ProPublica, n=6130)",
     "model": "COMPAS v1.0",
     "domain": "Criminal justice \u2014 recidivism prediction",
